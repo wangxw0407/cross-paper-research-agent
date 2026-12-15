@@ -1,27 +1,53 @@
 # 首次运行
 
-从源码安装，Python 3.13。进入项目目录创建虚拟环境。Windows使用`.venv/Scripts/python.exe`；Linux/macOS使用`.venv/bin/python`。之后均用该解释器安装和运行，避免pip装到另一环境。
+使用 Python 3.13，在项目根目录执行对应平台的命令。下面始终显式使用项目虚拟环境中的解释器，无需先激活环境。
 
-```bash
+## Windows PowerShell
+
+```powershell
 python -m venv .venv
-# Windows PowerShell
-.venv/Scripts/python.exe -m pip install -e ".[test]"
-# Linux/macOS
-.venv/bin/python -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+Copy-Item .env.example .env
 ```
 
-复制`.env.example`为`.env`，填写自己的聊天和向量配置。不要直接把README中的占位符当模型ID。`python -m biopaper.cli doctor`只检查字段，不联网验证余额或权限；缺字段退出码为2。
+编辑 `.env`，填写聊天与向量服务配置，再执行：
 
-`python -m biopaper.cli import-example`会在当前工作区生成并导入两份明确标注为SYNTHETIC DEMO的PDF，使用同一导入/去重逻辑，不调用模型。网站也支持上传自己的可复制文字PDF。
+```powershell
+.\.venv\Scripts\python.exe -m biopaper.cli doctor
+.\.venv\Scripts\python.exe -m biopaper.cli import-example
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+## Linux
 
 ```bash
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -e ".[test]"
+cp .env.example .env
 ```
 
-打开 http://127.0.0.1:8501 ，在文献库选择文献、创建分类后进入分析。先用BM25做一次问答，再尝试混合检索和证据优先排序。即便BM25不调用向量服务，规划/回答/核查仍会调用聊天服务并产生费用。
+编辑 `.env` 后执行：
 
-工作区默认为启动命令的当前目录；可设置`BIOPAPER_WORKSPACE`为独立数据目录，`.env`也应放在该目录。所有文献、SQLite、配置、缓存均写入工作区，不写入安装包。首次初始化只复制缺少的任务规则和非密钥配置，不覆盖已有设置。
+```bash
+.venv/bin/python -m biopaper.cli doctor
+.venv/bin/python -m biopaper.cli import-example
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
 
-关闭网页不会结束后端。等待任务完成后在运行终端按Ctrl+C；后台API单独启动时需分别停止。你自行维护的PostgreSQL不会被本项目启动/停止脚本关闭。
+## 开始使用
 
-运行基础测试：`python -m unittest discover -s tests -q`。基础测试不用API。真实分析需要使用者自己配置；本项目没有共享密钥或免配置的在线推理服务。
+打开 http://127.0.0.1:8501 ，从文献库选择范围，再进入分析。`import-example`会生成并导入两份标注为SYNTHETIC DEMO的PDF；也可以直接在网站上传自己的文本PDF。先做一次问答，再尝试比较、阅读报告和证据优先排序。
+
+`doctor`只检查配置字段，缺少必填项时退出码为2；模型ID和向量维度以你的服务实际配置为准。详见[配置说明](configuration.md)。
+
+工作区默认为命令所在目录；可在启动前设置环境变量`BIOPAPER_WORKSPACE`，将数据保存到独立位置，`.env`也放在该工作区。文献、SQLite和缓存写入工作区，任务规范和非密钥配置首次初始化时自动准备。
+
+结束时等待任务完成，在运行终端按Ctrl+C。若单独启动了后台API，需要分别停止。自行维护的PostgreSQL由你按自己的管理方式停止。
+
+## 运行测试
+
+Windows：`.\.venv\Scripts\python.exe -m unittest discover -s tests -q`。
+
+Linux：`.venv/bin/python -m unittest discover -s tests -q`。
+
+测试使用本地夹具；实际分析按`.env`配置使用模型服务。

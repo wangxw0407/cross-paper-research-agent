@@ -1,13 +1,60 @@
 # Cross-Paper Research Agent
 
-A source-grounded literature analysis workbench with scoped hybrid retrieval, optional evidence-first ranking, correctable research memory, and resumable tasks.
+[![Checks](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml)
 
-[中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
+A literature analysis workbench with scoped hybrid retrieval, traceable citations, correctable research memory, and resumable tasks. Ask questions, compare papers, produce reading reports, and explore research gaps within an explicit document scope.
 
-Python 3.13; Windows tested locally. Create a virtual environment, install `python -m pip install -e ".[test]"`, copy `.env.example` to `.env`, configure both model services, then run `python -m biopaper.cli doctor`, `python -m biopaper.cli import-example`, and `python -m streamlit run app.py --server.address 127.0.0.1`.
+[中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Evaluation](docs/evaluation.md)
 
-Run tests with `python -m unittest discover -s tests -q`. SQLite/NumPy are the default; PostgreSQL/pgvector are optional.
+![Example document library](assets/workbench.jpg)
 
-The retrieval evaluation uses 21 previously seen development questions. See [Evaluation](docs/evaluation.md) for methodology and additional results.
+## Features
 
-Licensed under AGPL-3.0-or-later. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+- PDF import, content-based deduplication, categories, and explicit document scope.
+- BM25, semantic retrieval and RRF, with optional evidence-first listwise ranking.
+- Task planning, per-paper analysis, citation checking and bounded answer repair.
+- Research preferences, task cards, conclusion dependencies and correction.
+- FastAPI, SSE replay, idempotent submissions and checkpoint-based recovery.
+- SQLite/NumPy by default; PostgreSQL and pgvector as optional backends.
+
+## Quickstart
+
+Python 3.13. Windows and Linux are checked in CI.
+
+```powershell
+git clone https://github.com/wangxw0407/cross-paper-research-agent.git
+cd cross-paper-research-agent
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+Copy-Item .env.example .env
+```
+
+Fill in your chat and embedding service settings in `.env`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m biopaper.cli doctor
+.\.venv\Scripts\python.exe -m biopaper.cli import-example
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open http://127.0.0.1:8501 . For Linux commands, see [Quickstart](docs/quickstart.md).
+
+## Retrieval results
+
+Historical results on 21 previously seen development questions, with the same scope, queries and final evidence budget:
+
+| Metric | Original hybrid retrieval | Evidence-first retrieval |
+| --- | ---: | ---: |
+| Recall@5 | 0.5516 | 0.7770 |
+| MRR@5 | 0.4897 | 0.7794 |
+| Hit@5 | 0.7619 | 0.9524 |
+
+See [Evaluation](docs/evaluation.md) for methodology and additional results.
+
+## Development
+
+Run `.venv/Scripts/python.exe -m unittest discover -s tests -q` on Windows, or `.venv/bin/python -m unittest discover -s tests -q` on Linux.
+
+Implementation is in `src/biopaper/`; documentation, examples, benchmark summaries and offline tests are organized separately.
+
+Licensed under AGPL-3.0-or-later. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), and [contributing](CONTRIBUTING.md).

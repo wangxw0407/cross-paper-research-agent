@@ -66,6 +66,27 @@ class ModelRoles(unittest.TestCase):
             self.assertEqual(app.session_state['ws_saved_options']['verifier_model'],'qwen-plus')
 
 
+class ConfiguredProviderModels(unittest.TestCase):
+    def test_custom_chat_and_verifier_remain_selected_in_the_ui(self):
+        from streamlit.testing.v1 import AppTest
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch.dict('os.environ', {
+            'CHAT_BASE_URL': 'https://api.deepseek.com/v1',
+            'CHAT_MODEL': 'configured-chat', 'CHAT_VERIFIER_MODEL': 'configured-review'}):
+            root = Path(folder)
+            (root / '.env').write_text(
+                'CHAT_BASE_URL=https://api.deepseek.com/v1\n'
+                'CHAT_MODEL=configured-chat\n'
+                'CHAT_VERIFIER_MODEL=configured-review\n', encoding='utf-8')
+            script = ('from pathlib import Path\n'
+                      'from biopaper.ui_analysis import analysis_settings\n'
+                      f'analysis_settings(Path({root.as_posix()!r}))\n')
+            app = AppTest.from_string(script).run(timeout=15)
+            self.assertFalse(app.exception)
+            self.assertEqual(app.session_state['ws_saved_options']['model'], 'configured-chat')
+            self.assertEqual(app.session_state['ws_saved_options']['verifier_model'], 'configured-review')
+
+
 class RoleResume(unittest.TestCase):
     setUp=regression.Reliability.setUp
     tearDown=regression.Reliability.tearDown

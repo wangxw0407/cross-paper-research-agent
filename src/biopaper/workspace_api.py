@@ -22,7 +22,7 @@ async def lifespan(app):
     try:yield
     finally:app.state.job_service.close()
 
-app = FastAPI(title='跨文献研究 Agent', version='0.1.0',lifespan=lifespan)
+app = FastAPI(title='跨文献研究 Agent', version='0.1.1',lifespan=lifespan)
 
 
 class SessionInput(BaseModel):

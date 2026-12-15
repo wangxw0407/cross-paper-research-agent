@@ -1,5 +1,7 @@
 # 跨文献研究 Agent
 
+[![自动检查](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml)
+
 **带原文引用与可纠错研究记忆的主题文献分析工作台。**
 
 在明确选择的 PDF 文献范围内完成问答、跨篇比较、阅读报告和研究空白分析。通过混合检索与可选证据重排定位原文，结合任务规划、引用核查、覆盖检查和研究条件记忆组织分析。
@@ -8,7 +10,7 @@
 
 ![合成示例文献库界面](assets/workbench.jpg)
 
-上图使用本仓库生成的合成文档，不含真实研究资料、密钥或作者数据库。
+文献库、分类与阅读范围管理界面。
 
 ![文献分析流程](assets/workflow.svg)
 
@@ -27,7 +29,7 @@
 
 ## 快速开始
 
-当前实测环境为 Windows / Python 3.13。Linux由CI另行验证；macOS尚未实测。默认运行不需要PostgreSQL或本地GPU。
+使用 Python 3.13，Windows 与 Linux 已通过自动检查。默认采用 SQLite 和 NumPy。
 
 ```powershell
 git clone https://github.com/wangxw0407/cross-paper-research-agent.git
@@ -82,6 +84,19 @@ Copy-Item .env.example .env
 - [记忆与纠错](docs/memory.md)
 - [Docker说明](docker/README.md)
 - [常见问题](docs/troubleshooting.md)
+
+## 项目结构
+
+```text
+app.py                     网站入口
+src/biopaper/              任务执行、检索、记忆、存储与API
+src/biopaper/resources/    任务规范与默认配置
+examples/                  示例问题与操作步骤
+benchmarks/                评估摘要与指标计算工具
+tests/                     离线回归测试
+docs/                      架构、配置、API和评估文档
+docker/                    容器配置
+```
 
 ## 许可证与参与
 

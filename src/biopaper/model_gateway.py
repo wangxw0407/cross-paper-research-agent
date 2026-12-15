@@ -20,10 +20,11 @@ MODEL_OPTIONS = ('qwen-plus', 'qwen-turbo', 'qwen4-max')
 
 def available_model_options(root):
     host=urllib.parse.urlparse(provider_base(root)).hostname
-    if host=='api.deepseek.com':return ('deepseek-v4-pro','deepseek-flash')
-    if host=='dashscope.aliyuncs.com':return MODEL_OPTIONS
     settings=model_settings(root)
-    return tuple(dict.fromkeys(m for m in (settings['generation_model'],settings['verification_model']) if m))
+    presets=(('deepseek-v4-pro','deepseek-flash') if host=='api.deepseek.com' else
+             MODEL_OPTIONS if host=='dashscope.aliyuncs.com' else ())
+    configured=(settings['generation_model'],settings['verification_model'])
+    return tuple(dict.fromkeys(m for m in presets+configured if m))
 
 
 def model_settings(root):

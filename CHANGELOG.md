@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-16
+
+- Preserve explicitly configured chat and verifier model IDs in the model selection UI.
+- Provide complete virtual-environment commands for Windows and Linux.
+- Improve the English overview, directory navigation and CI status link.
+
 ## 0.1.0 — 2026-12-16
 
 First public source distribution, using the established research workflow. Packages the existing core, preserves optional evidence-first retrieval, memory correction and task recovery, and adds user-owned configuration, synthetic examples, offline regression tests and public documentation. Private Git history, credentials, PDFs, databases and resume material are excluded. Public packaging changes are not a new historical algorithm experiment.

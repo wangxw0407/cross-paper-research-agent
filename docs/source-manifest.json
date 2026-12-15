@@ -71,7 +71,7 @@
     {
       "module": "model_gateway",
       "source_sha256": "8f1f4040567bf68e129969fbaff5d0b86fabb4fa3e7d812b875ea267077fb3ef",
-      "export_sha256": "d278d89cfd2e2a888640a76f5b1ed9a384dd70ababe918d94479f171495afec4"
+      "export_sha256": "a57b64853ea2718b73677595f798a2ed228d0820c83bcc8309560aba807faeab"
     },
     {
       "module": "parameter_retrieval",
@@ -171,7 +171,7 @@
     {
       "module": "workspace_api",
       "source_sha256": "5bd1a4c0b03f9fbbce302ddaa1d243f0b635717e4f7417b0dc99468c847c539e",
-      "export_sha256": "f95d6d690b1a40f887c7f091f78485a23b53b00bcab5012e4c3f3665555c92f4"
+      "export_sha256": "2db03b78b64a6ea44adc9c53772aa15f3c9c640454686aaee4c8ad14fb6b3793"
     },
     {
       "module": "workspace_engine",
@@ -191,5 +191,6 @@
   ],
   "public_name": "跨文献研究 Agent",
   "public_version": "0.1.0",
-  "public_naming_note": "Project name follows the latest resume. Internal workflow revision is retained only for provenance."
+  "public_naming_note": "Project name follows the latest resume. Internal workflow revision is retained only for provenance.",
+  "public_configuration_fix": "Respect explicitly configured chat and verifier model IDs in provider choices."
 }
