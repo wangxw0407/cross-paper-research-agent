@@ -190,7 +190,7 @@
     }
   ],
   "public_name": "跨文献研究 Agent",
-  "public_version": "0.1.0",
+  "public_version": "0.1.1",
   "public_naming_note": "Project name follows the latest resume. Internal workflow revision is retained only for provenance.",
   "public_configuration_fix": "Respect explicitly configured chat and verifier model IDs in provider choices."
 }
