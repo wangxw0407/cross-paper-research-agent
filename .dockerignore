@@ -20,3 +20,11 @@ paper_aliases.json
 *.private.json
 dist
 build
+
+assets/
+**/*.pem
+**/*.key
+**/*.sqlite3
+**/*.dump
+**/.env
+**/.env.*
