@@ -34,7 +34,7 @@ def main():
         if secret.search(text):
             errors.append({'file': rel, 'issue': 'possible API credential'})
         if p.suffix == '.md':
-            for target in re.findall(r'(?<!!)\[[^\]]*\]\(([^)]+)\)', text):
+            for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', text):
                 if target.startswith(('http:', 'https:', '#', 'mailto:')):
                     continue
                 target = unquote(target.split('#')[0].strip('<>'))
