@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports: ["127.0.0.1:8501:8501"]
+    env_file: .env
+    volumes: ["workspace:/data"]
+  api:
+    profiles: [api]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["python", "-m", "uvicorn", "biopaper.workspace_api:app", "--host", "0.0.0.0", "--port", "8502"]
+    ports: ["127.0.0.1:8502:8502"]
+    env_file: .env
+    volumes: ["workspace:/data"]
+volumes:
+  workspace:
