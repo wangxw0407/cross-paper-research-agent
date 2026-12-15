@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   test:
+    name: Offline tests and wheel / ${{ matrix.os }} / Python 3.13
     strategy:
       fail-fast: false
       matrix:
