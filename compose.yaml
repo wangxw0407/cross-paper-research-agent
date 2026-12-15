@@ -1,3 +1,4 @@
+# Local web UI: 8501. Enable the api profile to also serve HTTP on 8502.
 services:
   web:
     build:
