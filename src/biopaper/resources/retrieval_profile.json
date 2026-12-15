@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "profile": "raw50",
+  "ranker": "llm",
+  "feedback": false,
+  "revision": "v56-retrieval-v3-2026-12-03"
+}

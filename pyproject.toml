@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biopaper-agent"
+version = "56.0.0"
+description = "Source-grounded literature RAG and Agent workbench with correctable research memory"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+  "streamlit==1.59.1", "pandas==3.0.3", "numpy==2.5.0", "PyMuPDF==1.28.0",
+  "fastapi==0.165.0", "uvicorn==0.51.0", "starlette==1.7.0",
+]
+
+[project.optional-dependencies]
+test = ["httpx==0.28.1"]
+postgres = ["psycopg[binary]==3.3.9", "psycopg_pool==3.3.3", "pgvector==0.5.1"]
+chroma = ["chromadb>=1.0,<2"]
+
+[project.scripts]
+biopaper = "biopaper.cli:main"
+
+[project.urls]
+Repository = "https://github.com/wangxw0407/biopaper-agent-public"
+Issues = "https://github.com/wangxw0407/biopaper-agent-public/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+biopaper = ["resources/*.json", "resources/skills/*.md"]

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "algorithm_release": "v56",
+  "algorithm_commit": "3b67fce34f2b413b321b7e18a9f460d27cb69133",
+  "main_presentation": "frozen original legacy_hybrid retrieval baseline versus selected raw50",
+  "development_n": 21,
+  "previously_seen": true,
+  "legacy_hybrid": {
+    "page_recall": 0.5515873015873016,
+    "mrr": 0.48968253968253966,
+    "hit": 0.7619047619047619,
+    "quote_recall": 0.30396825396825394,
+    "characters": 9128.52380952381
+  },
+  "v55_intermediate": {
+    "page_recall": 0.573015873015873,
+    "mrr": 0.596031746031746,
+    "hit": 0.9047619047619048,
+    "quote_recall": 0.3888888888888889,
+    "characters": 9152.619047619048
+  },
+  "v56_current": {
+    "page_recall": 0.776984126984127,
+    "mrr": 0.7793650793650794,
+    "hit": 0.9523809523809523,
+    "quote_recall": 0.638095238095238,
+    "characters": 9408.190476190477
+  },
+  "delta": {
+    "page_recall": 0.22539682539682537,
+    "mrr": 0.2896825396825397,
+    "hit": 0.19047619047619047,
+    "quote_recall": 0.3341269841269841
+  }
+}

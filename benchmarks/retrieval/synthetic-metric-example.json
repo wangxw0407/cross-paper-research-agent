@@ -1,0 +1,16 @@
+{
+  "note": "Formula example, not historical quality data",
+  "cases": [
+    {
+      "id": "synthetic-ranking",
+      "ranked": [
+        {"paper_id": "B", "page": 1, "text": "Unrelated information."},
+        {"paper_id": "A", "page": 1, "text": "Twelve seedlings were grown for 7 days."}
+      ],
+      "references": [
+        {"paper_id": "A", "page": 1, "quote": "Twelve seedlings"},
+        {"paper_id": "A", "page": 2, "quote": "Different page"}
+      ]
+    }
+  ]
+}

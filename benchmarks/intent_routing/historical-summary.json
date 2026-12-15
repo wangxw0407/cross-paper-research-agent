@@ -1,0 +1,16 @@
+{
+  "comparison": "frozen v39 versus frozen v42",
+  "kind": "historical paired heldout simulated requests",
+  "cases": 40,
+  "applicable_primary_cases": 32,
+  "accuracy": {
+    "baseline": 0.84375,
+    "optimized": 0.96875
+  },
+  "macro_f1": {
+    "baseline": 0.8639214046822743,
+    "optimized": 0.9715099715099715
+  },
+  "human_review": "AI-authored labels reviewed by project owner before first inference; not independent expert review",
+  "scope": "task routing, not final answer accuracy; subsequent reuse counts as seen regression"
+}

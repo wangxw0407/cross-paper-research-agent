@@ -1,0 +1,14 @@
+{
+  "operation": "create session -> append message -> read back",
+  "threads": 4,
+  "alternating_rounds": 5,
+  "operations_per_round_per_backend": 80,
+  "operations_per_backend": 400,
+  "errors": 0,
+  "median_ops_per_second": {
+    "sqlite": 99.84,
+    "postgres_pool": 388.59
+  },
+  "ratio": 3.8921274038461533,
+  "boundary": "includes pooling, connection reuse and transaction implementation differences; not end-to-end QA QPS"
+}
