@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "biopaper-agent"
-version = "56.0.0"
+name = "cross-paper-research-agent"
+version = "0.1.0"
 description = "Source-grounded literature RAG and Agent workbench with correctable research memory"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -24,8 +24,8 @@ chroma = ["chromadb>=1.0,<2"]
 biopaper = "biopaper.cli:main"
 
 [project.urls]
-Repository = "https://github.com/wangxw0407/biopaper-agent-public"
-Issues = "https://github.com/wangxw0407/biopaper-agent-public/issues"
+Repository = "https://github.com/wangxw0407/cross-paper-research-agent"
+Issues = "https://github.com/wangxw0407/cross-paper-research-agent/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
