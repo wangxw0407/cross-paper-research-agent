@@ -29,3 +29,9 @@ skills/
 !src/biopaper/resources/model_settings.json
 !src/biopaper/resources/retrieval_profile.json
 tests/.tmp/
+
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.db
+*.db-*
