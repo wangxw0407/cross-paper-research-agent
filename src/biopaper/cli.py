@@ -44,7 +44,7 @@ def import_examples(root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='BioPaper Agent v56')
+    parser = argparse.ArgumentParser(description='跨文献研究 Agent')
     parser.add_argument('command', choices=['doctor', 'import-example', 'init', 'configure-postgres'])
     parser.add_argument('--workspace', type=Path)
     args = parser.parse_args()

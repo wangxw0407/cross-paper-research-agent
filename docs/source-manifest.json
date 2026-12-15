@@ -171,7 +171,7 @@
     {
       "module": "workspace_api",
       "source_sha256": "5bd1a4c0b03f9fbbce302ddaa1d243f0b635717e4f7417b0dc99468c847c539e",
-      "export_sha256": "96813af70b4afcd7f3e321ee2d33270f3b6e8a7ed2ec99337089f6e66f5846ff"
+      "export_sha256": "f95d6d690b1a40f887c7f091f78485a23b53b00bcab5012e4c3f3665555c92f4"
     },
     {
       "module": "workspace_engine",
@@ -186,7 +186,10 @@
     {
       "module": "workspace_ui",
       "source_sha256": "7b7c3820d9543a313c9c66a5e899a368d9586882ddd359054a1de09ef3dcf834",
-      "export_sha256": "caef76482b067818094f27eb342ed1e728357cc1bc5264d1111e7a6ec2b2eab5"
+      "export_sha256": "d27ea92ed35fc76ceaca653f8a54807ee6e2b281e0adc4039b09710569f9ef63"
     }
-  ]
+  ],
+  "public_name": "跨文献研究 Agent",
+  "public_version": "0.1.0",
+  "public_naming_note": "Project name follows the latest resume. Internal workflow revision is retained only for provenance."
 }

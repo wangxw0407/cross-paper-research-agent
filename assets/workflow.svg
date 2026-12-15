@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 270" role="img" aria-label="BioPaper Agent: scoped papers, hybrid retrieval, task workflow, verified answers and correctable memory">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 270" role="img" aria-label="Cross-Paper Research Agent: scoped papers, hybrid retrieval, task workflow, verified answers and correctable memory">
 <rect width="1120" height="270" rx="20" fill="#f4f8fa"/>
 <g font-family="Arial,sans-serif" fill="#173140">
-<text x="36" y="44" font-size="26" font-weight="bold">BioPaper Agent</text>
+<text x="36" y="44" font-size="26" font-weight="bold">Cross-Paper Research Agent</text>
 <text x="36" y="72" font-size="15">Scoped evidence · Correctable research memory · Resumable tasks</text>
 <g fill="white" stroke="#b5cbc8" stroke-width="2">
 <rect x="35" y="105" width="185" height="80" rx="12"/>

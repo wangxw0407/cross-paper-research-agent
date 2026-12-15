@@ -1,6 +1,6 @@
-# BioPaper Agent
+# Cross-Paper Research Agent
 
-A source-grounded literature analysis workbench with scoped hybrid retrieval, optional evidence-first ranking, correctable research memory, and resumable tasks. Public release 56.0.0 / workflow 56.
+A source-grounded literature analysis workbench with scoped hybrid retrieval, optional evidence-first ranking, correctable research memory, and resumable tasks.
 
 [中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
 

@@ -58,7 +58,7 @@ def render_workspace(root: Path):
     labels = labels_for(store.collections())
     st.markdown(STYLE, unsafe_allow_html=True)
     with st.sidebar:
-        st.markdown('### 文献工作台')
+        st.markdown('### 跨文献研究 Agent')
         st.caption('从原文出发，形成有依据的结论。')
         st.divider()
         page = st.radio('工作区', PAGES, label_visibility='collapsed', key='ws_nav')

@@ -1,10 +1,10 @@
-# BioPaper Agent
+# 跨文献研究 Agent
 
 **带原文引用与可纠错研究记忆的主题文献分析工作台。**
 
 在明确选择的 PDF 文献范围内完成问答、跨篇比较、阅读报告和研究空白分析。通过混合检索与可选证据重排定位原文，结合任务规划、引用核查、覆盖检查和研究条件记忆组织分析。
 
-公开首版 **v56.0.0**，工作流版本 **56**。[English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
+[English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
 
 ![合成示例文献库界面](assets/workbench.jpg)
 
@@ -17,7 +17,7 @@
 | 能力 | 实现 |
 | --- | --- |
 | 文献库与范围控制 | PDF文本提取、内容哈希去重、稳定编号、层级分类；会话范围冻结、本轮限定与排除 |
-| 混合检索 | BM25 + 语义向量 + RRF；v56可选50候选LLM证据优先排序，原句指针校验与失败回退 |
+| 混合检索 | BM25 + 语义向量 + RRF；可选50候选LLM证据优先排序，原句指针校验与失败回退 |
 | 任务执行 | 主任务与子任务依赖规划，按篇分析、综合、原文核查、覆盖检查及最多一轮受限补答 |
 | 研究记忆 | 显式偏好、主题分析记忆、研究任务卡；区分持续/本轮条件，纠错后使关联派生结论失效 |
 | 后台服务 | FastAPI、SSE回放、幂等提交、会话互斥、取消、SQL检查点与恢复 |
@@ -30,8 +30,8 @@
 当前实测环境为 Windows / Python 3.13。Linux由CI另行验证；macOS尚未实测。默认运行不需要PostgreSQL或本地GPU。
 
 ```powershell
-git clone https://github.com/wangxw0407/biopaper-agent-public.git
-cd biopaper-agent-public
+git clone https://github.com/wangxw0407/cross-paper-research-agent.git
+cd cross-paper-research-agent
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[test]"
 Copy-Item .env.example .env
@@ -56,13 +56,13 @@ Copy-Item .env.example .env
 3. 在结果中展开引用并查看PDF原页。
 4. 保存一条研究偏好，再追问；发现不支持的结论时提交纠错，观察后续复用的变化。
 
-勾选“优先选择能回答问题的原文证据”才启用v56可选排序；关闭时使用原检索。更多问题见[示例说明](examples/questions.md)。
+勾选“优先选择能回答问题的原文证据”才启用可选排序；关闭时使用原检索。更多问题见[示例说明](examples/questions.md)。
 
 ## 已有检索结果
 
 固定21道已见开发题，同文献范围、冻结查询、参考物理页及最终前5项证据预算：
 
-| 指标 | 原始混合检索基线 | v56证据优先检索 |
+| 指标 | 原始混合检索基线 | 证据优先检索 |
 | --- | ---: | ---: |
 | Recall@5 | 0.5516 | 0.7770 |
 | MRR@5 | 0.4897 | 0.7794 |
