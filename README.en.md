@@ -6,7 +6,13 @@ A literature analysis workbench with scoped hybrid retrieval, traceable citation
 
 [中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Evaluation](docs/evaluation.md)
 
-![Example document library](assets/workbench.jpg)
+## Demo · 50 seconds
+
+**Does a 3 cm difference mean white light is better?** Compare two synthetic studies, open the cited PDF pages, record a missing detail and follow up in the same conversation.
+
+![Compare studies, check citations and follow up](assets/demo.gif)
+
+[Download the 1080p video · Chinese captions](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [Try the example](examples/questions.md) · [Browse the source](src/README.md)
 
 ## Features
 
