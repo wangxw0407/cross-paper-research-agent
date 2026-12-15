@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a captioned walkthrough with two synthetic papers and links to reproduce it.
+- Add source, documentation and test guides. Check Markdown images alongside local links.
+
 ## 0.1.1 — 2026-12-16
 
 - Preserve explicitly configured chat and verifier model IDs in the model selection UI.
