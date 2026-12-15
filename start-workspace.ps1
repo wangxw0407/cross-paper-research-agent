@@ -1,3 +1,4 @@
+# Run after installing dependencies in .venv. Ctrl+C stops the local UI.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $workspacePython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
