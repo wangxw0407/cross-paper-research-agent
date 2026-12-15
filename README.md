@@ -8,9 +8,22 @@
 
 [English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
 
+## 50 秒看一次跨篇分析
+
+**白光组的幼苗高了 3 厘米，能说明白光更好吗？** 用两份合成文献做比较，打开引用原页核对培养天数，记录回答中遗漏的光照条件，再回到同一会话追问。
+
+![跨篇比较、核对 PDF 原页、记录遗漏并追问](assets/demo.gif)
+
+[下载高清演示 · MP4 · 1080p](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [按步骤复现](examples/questions.md) · [源码导读](src/README.md)
+
+<details>
+<summary>查看文献库与范围选择界面</summary>
+
 ![合成示例文献库界面](assets/workbench.jpg)
 
-文献库、分类与阅读范围管理界面。
+</details>
+
+## 分析流程
 
 ![文献分析流程](assets/workflow.svg)
 
