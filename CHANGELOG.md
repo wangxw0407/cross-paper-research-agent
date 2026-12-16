@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Add a captioned walkthrough with two synthetic papers and links to reproduce it.
+- Add a recorded walkthrough of an AI paper library, PDF citations and follow-up questions.
+- Match the longest title at each mention during scope resolution, query preparation and citation checks. Separately named papers still require their own evidence and scope checks.
 - Add source, documentation and test guides. Check Markdown images alongside local links.
 
 ## 0.1.1 — 2026-12-16
