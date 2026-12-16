@@ -8,13 +8,13 @@
 
 [English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
 
-## 50 秒看一次跨篇分析
+## 从 15 篇论文里选出 3 篇，比较检索策略
 
-**白光组的幼苗高了 3 厘米，能说明白光更好吗？** 用两份合成文献做比较，打开引用原页核对培养天数，记录回答中遗漏的光照条件，再回到同一会话追问。
+**Self-RAG、CRAG 和 Adaptive-RAG 分别依据什么信号决定检索策略？** 在文献库里选定范围，打开回答引用的 PDF 原页，再沿着检索质量与推理成本继续追问。
 
-![跨篇比较、核对 PDF 原页、记录遗漏并追问](assets/demo.gif)
+![选择文献、输入问题、查看回答并核对 PDF 原页](assets/demo.gif)
 
-[下载高清演示 · MP4 · 1080p](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [按步骤复现](examples/questions.md) · [源码导读](src/README.md)
+[下载完整演示 · 75 秒 · 1080p MP4](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [论文来源与复现步骤](examples/research-demo.md) · [源码导读](src/README.md)
 
 <details>
 <summary>查看文献库与范围选择界面</summary>
@@ -69,11 +69,11 @@ Copy-Item .env.example .env
 3. 在结果中展开引用并查看PDF原页。
 4. 保存一条研究偏好，再追问；发现不支持的结论时提交纠错，观察后续复用的变化。
 
-勾选“优先选择能回答问题的原文证据”才启用可选排序；关闭时使用原检索。更多问题见[示例说明](examples/questions.md)。
+勾选“优先选择能回答问题的原文证据”才启用可选排序；关闭时使用原检索。更多问题见[合成材料练习](examples/questions.md)或[AI 论文演示](examples/research-demo.md)。
 
-## 已有检索结果
+## 检索评估 · 开发集
 
-固定21道已见开发题，同文献范围、冻结查询、参考物理页及最终前5项证据预算：
+两种方案使用相同的查询、文献范围和参考页，均评估排名前 5 的证据。
 
 | 指标 | 原始混合检索基线 | 证据优先检索 |
 | --- | ---: | ---: |

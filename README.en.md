@@ -6,13 +6,13 @@ A literature analysis workbench with scoped hybrid retrieval, traceable citation
 
 [中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Evaluation](docs/evaluation.md)
 
-## Demo · 50 seconds
+## Demo · Comparing three retrieval strategies
 
-**Does a 3 cm difference mean white light is better?** Compare two synthetic studies, open the cited PDF pages, record a missing detail and follow up in the same conversation.
+**What signals guide retrieval in Self-RAG, CRAG and Adaptive-RAG?** Select three papers from a library of fifteen, compare their methods, open a cited PDF page and follow up with saved reading preferences.
 
-![Compare studies, check citations and follow up](assets/demo.gif)
+![Select papers, ask a question and inspect a cited PDF page](assets/demo.gif)
 
-[Download the 1080p video · Chinese captions](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [Try the example](examples/questions.md) · [Browse the source](src/README.md)
+[Download the full walkthrough · 75 s · 1080p, Chinese captions](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [Papers and steps](examples/research-demo.md) · [Source guide](src/README.md)
 
 ## Features
 
@@ -47,7 +47,7 @@ Open http://127.0.0.1:8501 . For Linux commands, see [Quickstart](docs/quickstar
 
 ## Retrieval results
 
-Historical results on 21 previously seen development questions, with the same scope, queries and final evidence budget:
+Both runs use the same development queries, document scope and reference pages. Scores cover the top five results.
 
 | Metric | Original hybrid retrieval | Evidence-first retrieval |
 | --- | ---: | ---: |
