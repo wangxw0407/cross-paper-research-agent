@@ -12,7 +12,7 @@
 
 [English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
 
-## 完整演示 · 90 秒
+## 完整演示 · 60 秒
 
 **Self-RAG、CRAG 和 Adaptive-RAG 分别依据什么信号决定检索策略？** 从 15 篇论文中选出这 3 篇，核对引用原页，保存阅读偏好，再追问检索质量与推理成本之间的取舍。
 

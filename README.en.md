@@ -12,7 +12,7 @@
 
 [中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Evaluation](docs/evaluation.md)
 
-## Full walkthrough · 90 seconds
+## Full walkthrough · 60 seconds
 
 **What signals guide retrieval in Self-RAG, CRAG and Adaptive-RAG?** Select three papers from a library of fifteen, compare their methods, open a cited PDF page and follow up with saved reading preferences.
 
