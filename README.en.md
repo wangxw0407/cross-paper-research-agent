@@ -2,19 +2,25 @@
 
 [![Checks](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml)
 
-A literature analysis workbench with scoped hybrid retrieval, traceable citations, correctable research memory, and resumable tasks. Ask questions, compare papers, produce reading reports, and explore research gaps within an explicit document scope.
+**Ask questions across selected PDFs, compare methods and check each answer against the cited pages.**
+
+- **Organize papers.** Import PDFs in batches, deduplicate them and select a topic or individual papers.
+- **Compare studies.** Review methods, findings and limitations side by side and download a reading report.
+- **Trace citations.** Open a cited page alongside the retrieved passage to check numbers and conditions.
+- **Follow up and correct.** Save preferences and research constraints. Mark unsupported claims to exclude affected memories from later analysis.
+- **Explore research gaps.** Identify missing evidence and propose questions to test.
 
 [中文](README.md) · [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Configuration](docs/configuration.md) · [Evaluation](docs/evaluation.md)
 
-## Demo · Comparing three retrieval strategies
+## Full walkthrough · 90 seconds
 
 **What signals guide retrieval in Self-RAG, CRAG and Adaptive-RAG?** Select three papers from a library of fifteen, compare their methods, open a cited PDF page and follow up with saved reading preferences.
 
-![Select papers, ask a question and inspect a cited PDF page](assets/demo.gif)
+![Select papers, ask a question and inspect a cited PDF page](assets/demo.webp)
 
-[Download the full walkthrough · 75 s · 1080p, Chinese captions](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [Papers and steps](examples/research-demo.md) · [Source guide](src/README.md)
+[Download MP4 · 1080p, Chinese captions](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [Papers and steps](examples/research-demo.md) · [Source guide](src/README.md)
 
-## Features
+## Implementation
 
 - PDF import, content-based deduplication, categories, and explicit document scope.
 - BM25, semantic retrieval and RRF, with optional evidence-first listwise ranking.

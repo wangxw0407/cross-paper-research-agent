@@ -2,24 +2,28 @@
 
 [![自动检查](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/wangxw0407/cross-paper-research-agent/actions/workflows/tests.yml)
 
-**带原文引用与可纠错研究记忆的主题文献分析工作台。**
+**在自己选定的 PDF 文献中提问、比较研究方法，并从回答回到原文核对证据。**
 
-在明确选择的 PDF 文献范围内完成问答、跨篇比较、阅读报告和研究空白分析。通过混合检索与可选证据重排定位原文，结合任务规划、引用核查、覆盖检查和研究条件记忆组织分析。
+- **管理文献**　批量导入 PDF，自动去重。按主题分类，或只选几篇开始分析。
+- **跨篇比较**　围绕同一问题逐篇整理方法、结果与局限，生成可下载的阅读报告。
+- **核对引用**　点击结论对应的引用，对照证据片段和 PDF 原页，检查数字与适用条件。
+- **记忆与纠错**　保存阅读偏好和研究条件。标记证据不支持的结论后，后续分析会排除受影响的记忆。
+- **探索研究空白**　从多篇论文中梳理证据缺口，提出待验证的问题和评估思路。
 
 [English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
 
-## 从 15 篇论文里选出 3 篇，比较检索策略
+## 完整演示 · 90 秒
 
-**Self-RAG、CRAG 和 Adaptive-RAG 分别依据什么信号决定检索策略？** 在文献库里选定范围，打开回答引用的 PDF 原页，再沿着检索质量与推理成本继续追问。
+**Self-RAG、CRAG 和 Adaptive-RAG 分别依据什么信号决定检索策略？** 从 15 篇论文中选出这 3 篇，核对引用原页，保存阅读偏好，再追问检索质量与推理成本之间的取舍。
 
-![选择文献、输入问题、查看回答并核对 PDF 原页](assets/demo.gif)
+![选择文献、输入问题、查看回答并核对 PDF 原页](assets/demo.webp)
 
-[下载完整演示 · 75 秒 · 1080p MP4](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [论文来源与复现步骤](examples/research-demo.md) · [源码导读](src/README.md)
+[下载高清版 · 1080p MP4](https://github.com/wangxw0407/cross-paper-research-agent/raw/refs/heads/main/assets/cross-paper-demo.mp4) · [论文来源与复现步骤](examples/research-demo.md) · [源码导读](src/README.md)
 
 <details>
 <summary>查看文献库与范围选择界面</summary>
 
-![合成示例文献库界面](assets/workbench.jpg)
+![AI 论文库与主题分类](assets/workbench.jpg)
 
 </details>
 
@@ -27,7 +31,7 @@
 
 ![文献分析流程](assets/workflow.svg)
 
-## 核心能力
+## 技术实现
 
 | 能力 | 实现 |
 | --- | --- |
