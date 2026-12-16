@@ -11,7 +11,7 @@
     {
       "module": "citation_checks",
       "source_sha256": "c74dcf7e13f53b1ca49b5ccd5f844b8415a732293c7f072664a8ffed2320e33a",
-      "export_sha256": "03aece2cb2e2ac4c7489746e89b9345c962450c20111513e0118a36c577c3759"
+      "export_sha256": "aee49b24f95a1dbafb0aa59cc253f1e5a2bbb28d421f0b84a1f69323ae1741ca"
     },
     {
       "module": "delivery_contract",
@@ -126,7 +126,7 @@
     {
       "module": "scope_rules",
       "source_sha256": "27bab34786e5625bbce6004200a3f8c1807764a27a75095512a72a1a514a080a",
-      "export_sha256": "f8ac88e9efb42a2a2f62cacfc31fbb1d6cca2ad5097824b7e4e506559f5b9bbe"
+      "export_sha256": "bfc3ddc987728e49d3f86b2638fd82d35f0badf28edb2eb2690ee51c916e0626"
     },
     {
       "module": "task_planning",
@@ -176,7 +176,7 @@
     {
       "module": "workspace_engine",
       "source_sha256": "b8173c5efe1ca8dcedb681edfb4215448017f6d28e38e816238006c475a9883f",
-      "export_sha256": "f9fc21c9466d46713ec0726d8953a835c389ed16c59cee7bc7c6a3e1cfe8247f"
+      "export_sha256": "db3f898dd19d604d3bd544536ae20ae0cc5649f57599f1f082143435c3e677bd"
     },
     {
       "module": "workspace_store",

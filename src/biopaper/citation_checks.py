@@ -1,6 +1,7 @@
 """Mechanical witnesses supplement semantic review; they do not prove correctness."""
 import re
 import unicodedata
+from biopaper.scope_rules import title_mentions
 
 
 def normalize_quote(text):
@@ -45,15 +46,8 @@ def source_spans(evidence, size=420):
 
 
 def named_source_conflict(claim, evidence, paper_names=None):
-    aliases={}
     names=paper_names if paper_names is not None else {e.get('paper_id'):e.get('document_names',[]) for e in evidence}
-    for paper,labels in names.items():
-        for name in labels:
-            if len(name)<3: continue
-            pattern=re.escape(name)
-            if name[0].isascii() and name[0].isalnum(): pattern=r'(?<![A-Za-z0-9_])'+pattern
-            if name[-1].isascii() and name[-1].isalnum(): pattern+=r'(?![A-Za-z0-9_])'
-            if re.search(pattern,claim['text'],re.I): aliases.setdefault(name.casefold(),set()).add(paper)
+    aliases = title_mentions(claim['text'], names)
     cited={e.get('paper_id') for e in evidence if e['chunk_id'] in claim['citations']}
     return any(not papers & cited for papers in aliases.values())
 

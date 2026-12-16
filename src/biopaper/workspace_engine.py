@@ -11,7 +11,7 @@ from biopaper.evidence_search import load_library
 from biopaper.grounded_answer import validate_answer
 from biopaper.evidence_search import expand_evidence, continuation_evidence
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from biopaper.scope_rules import resolve_turn_scope,uses_context_reference
+from biopaper.scope_rules import resolve_turn_scope, uses_context_reference, mask_other_titles
 from biopaper.parameter_retrieval import input_parameter_evidence, comparison_parameter_evidence, temporal_definition_evidence, interpretation_evidence
 from biopaper.citation_checks import normalize_quote, tracer_conflicts, source_spans, named_source_conflict, synchrony_conflict, quantity_conflicts, allocation_conflicts, necessity_conflict, marker_conflicts, proposal_result_conflict, measured_quantities, ordering_conflict
 from biopaper.answer_coverage import audit_coverage
@@ -314,10 +314,7 @@ def analyze_paper(paper, pieces, plan, skill, engine, gateway, mode, rerank, max
         if plan.get('task')=='compare':
             # A per-paper worker must not be asked to answer the whole comparison.
             local_question='仅提取当前文献的这些维度：'+'、'.join(dimensions)+'。分别说明本篇不同实验的条件、观察及作者解释，不进行跨篇比较。'
-            for other,names in getattr(engine,'paper_names',{}).items():
-                if other==paper:continue
-                for name in sorted(names,key=len,reverse=True):
-                    if len(name)>=3: topics=[re.sub(re.escape(name),' ',q,flags=re.I) for q in topics]
+            topics = [mask_other_titles(q, getattr(engine, 'paper_names', {}), paper) for q in topics]
         return validated_chat(gateway, '''逐篇证据抽取。返回 {"fields":[{"field":"分析维度","text":"内容","citations":["完整证据编号"]}],"missing":"缺少的信息","missing_fields":["尚无证据的要求维度"]}。
 field 必须原样使用 required_dimensions 中的名称；每个要求维度都应有带引用字段，或列入 missing_fields。只能根据输入证据；检索未找到不等于论文没有。
 这是单篇子任务，只抽取 current_paper 的信息；全局问题可能提及其他文献，但其他文献不属于本子任务，不要把其他文献的信息列为本篇缺失。

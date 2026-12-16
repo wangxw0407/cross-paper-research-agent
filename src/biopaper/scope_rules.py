@@ -19,6 +19,40 @@ def uses_context_reference(question):
     return bool(re.search(r'这篇|该篇|另一篇|(?:这|那)?两篇|二者|两者|this paper|the other paper|both papers|these two papers',question,re.I))
 
 
+def title_mentions(text, paper_names):
+    """Keep maximal title spans while preserving independent mentions."""
+    name_matches = {}
+    for paper, names in (paper_names or {}).items():
+        for name in names:
+            if not isinstance(name, str) or len(name.strip()) < 3:
+                continue
+            pattern = re.escape(name.strip())
+            if name[0].isascii() and name[0].isalnum(): pattern = r'(?<![A-Za-z0-9_])' + pattern
+            if name[-1].isascii() and name[-1].isalnum(): pattern += r'(?![A-Za-z0-9_])'
+            for match in re.finditer(pattern, text, re.I):
+                name_matches.setdefault(match.span(), set()).add(paper)
+    # Resolve nested titles per occurrence. A separate mention of the
+    # shorter title still participates in the same scope checks.
+    longest = {}
+    right = -1
+    for start, end in sorted(name_matches, key=lambda span: (span[0], -span[1])):
+        if end <= right:
+            continue
+        right = end
+        ids = name_matches[start, end]
+        longest[start, end] = ids
+    return longest
+
+
+def mask_other_titles(text, paper_names, current):
+    spans = title_mentions(text, paper_names)
+    chars = list(text)
+    for (start, end), papers in spans.items():
+        if current not in papers:
+            chars[start:end] = ' ' * (end - start)
+    return ''.join(chars)
+
+
 def resolve_turn_scope(question, base, focus, model_ids=None, paper_names=None):
     order = paper_order(base)
     # The only selected document is an unambiguous referent even on turn one.
@@ -60,20 +94,13 @@ def resolve_turn_scope(question, base, focus, model_ids=None, paper_names=None):
     # "除文献2之外" is different from "除了文献2，还看文献1" (addition).
     positive_text = re.sub(r'除(?:了)?\s*' + REFERENCE + r'\s*(?:以外|之外|外)', remove, positive_text, flags=re.I)
     # Names come from bibliographic metadata, never from a model's guess.
-    named, name_matches = set(), {}
-    for paper, names in (paper_names or {}).items():
-        for name in names:
-            if not isinstance(name, str) or len(name.strip()) < 3:
-                continue
-            pattern = re.escape(name.strip())
-            if name[0].isascii() and name[0].isalnum(): pattern = r'(?<![A-Za-z0-9_])' + pattern
-            if name[-1].isascii() and name[-1].isalnum(): pattern += r'(?![A-Za-z0-9_])'
-            for match in re.finditer(pattern, positive_text, re.I):
-                name_matches.setdefault(match.span(), set()).add(paper)
-                if re.search(r'(?:排除|不要看|不看|别看|exclude)\s*$', positive_text[:match.start()], re.I):
-                    exclusions.add(paper)
-                else:
-                    named.add(paper)
+    named = set()
+    name_matches = title_mentions(positive_text, paper_names)
+    for (start, end), ids in name_matches.items():
+        if re.search(r'(?:排除|不要看|不看|别看|exclude)\s*$', positive_text[:start], re.I):
+            exclusions.update(ids)
+        else:
+            named.update(ids)
     if any(len(ids) > 1 for ids in name_matches.values()):
         raise ValueError('文献别称对应多篇论文，请指定文献编号或完整标题')
     if not (named | exclusions) <= set(base):
