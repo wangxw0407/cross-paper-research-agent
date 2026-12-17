@@ -10,7 +10,7 @@
 - **记忆与纠错**　保存阅读偏好和研究条件。标记证据不支持的结论后，后续分析会排除受影响的记忆。
 - **探索研究空白**　从多篇论文中梳理证据缺口，提出待验证的问题和评估思路。
 
-[English](README.en.md) · [快速开始](docs/quickstart.md) · [架构](docs/architecture.md) · [实验结果](docs/evaluation.md) · [配置](docs/configuration.md)
+[English](README.en.md) · [快速开始](docs/quickstart.md) · [模型配置](docs/configuration.md) · [系统架构](docs/architecture.md) · [评估结果](docs/evaluation.md) · [文档导航](docs/README.md)
 
 ## 完整演示 · 60 秒
 
