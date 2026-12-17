@@ -67,6 +67,6 @@ See [Evaluation](docs/evaluation.md) for methodology and additional results.
 
 Run `.venv/Scripts/python.exe -m unittest discover -s tests -q` on Windows, or `.venv/bin/python -m unittest discover -s tests -q` on Linux.
 
-Implementation is in `src/biopaper/`; documentation, examples, benchmark summaries and offline tests are organized separately.
+Follow a question through the [source guide](src/README.md), run a focused [regression test](tests/README.md), or [recompute retrieval metrics](benchmarks/README.md) from ranked evidence.
 
 Licensed under AGPL-3.0-or-later. See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), and [contributing](CONTRIBUTING.md).
