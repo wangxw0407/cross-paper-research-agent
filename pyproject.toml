@@ -24,6 +24,8 @@ chroma = ["chromadb>=1.0,<2"]
 biopaper = "biopaper.cli:main"
 
 [project.urls]
+Source = "https://github.com/wangxw0407/cross-paper-research-agent/tree/main/src"
+Demo = "https://github.com/wangxw0407/cross-paper-research-agent/blob/main/examples/research-demo.md"
 Documentation = "https://github.com/wangxw0407/cross-paper-research-agent/tree/main/docs"
 Changelog = "https://github.com/wangxw0407/cross-paper-research-agent/blob/main/CHANGELOG.md"
 Repository = "https://github.com/wangxw0407/cross-paper-research-agent"
