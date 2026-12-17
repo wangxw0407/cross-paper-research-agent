@@ -1,5 +1,7 @@
 # 一次跨篇提问经过哪些模块？
 
+以 [RAG 论文比较](../examples/research-demo.md)为例，先看范围规则如何区分 Self-RAG 和 RAG，再沿下表追踪证据如何进入回答。最后用[范围与引用测试](../tests/test_context_scope.py)核对结果。
+
 | 环节 | 源码入口 | 重点 |
 | --- | --- | --- |
 | 会话与范围 | [分析界面](biopaper/ui_analysis.py) · [范围规则](biopaper/scope_rules.py) | 确认本轮允许使用哪些文献 |
