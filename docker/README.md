@@ -16,4 +16,6 @@ docker compose --profile api up --build
 
 ## 启动检查
 
+如启用了 API，运行 `docker compose --profile api ps` 查看两个服务，再按 [API 文档](../docs/api.md)检查接口。
+
 在项目根目录运行 `docker compose ps` 查看服务状态。访问 [本机工作台](http://127.0.0.1:8501)，若无法打开，运行 `docker compose logs --tail 50 web` 查看最近的启动日志。
